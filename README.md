@@ -185,8 +185,17 @@ credentials, and nothing crosses lanes (spec §10).
 - The framework also has a one-page site in `docs/index.html` (served via
   GitHub Pages) for sharing the idea quickly.
 
-## License
+## License & attribution
 
-MIT — see [`LICENSE`](LICENSE). Copyright © 2026 Calvin Lee Johns Sr.
-The pattern is free for anyone to use; the credit line above is the
-history of where it came from, and it stays.
+Copyright © 2026 Calvin Lee Johns Sr.
+
+This work is licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License
+(CC BY-NC-SA 4.0) — see [`LICENSE`](LICENSE), or read the license at
+<https://creativecommons.org/licenses/by-nc-sa/4.0/>.
+
+Anyone who uses or shares this work must credit **Calvin Lee Johns
+Sr.**, link to the license, and indicate if changes were made. The
+work may not be used for commercial purposes. If you remix, transform,
+or build upon this work, you must distribute your contributions under
+the same license (CC BY-NC-SA 4.0).

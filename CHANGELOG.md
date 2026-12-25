@@ -7,6 +7,37 @@ is never rewritten to improve this record; corrections are new entries.
 
 ---
 
+## 2026-12-25 — License changed: MIT → CC BY-NC-SA 4.0
+
+**What was done:** The repository's license was changed from MIT to the
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+License (CC BY-NC-SA 4.0), on Calvin Lee Johns Sr.'s decision of
+December 25, 2026.
+
+**What changed:**
+
+- `LICENSE` — the MIT text was replaced with the full official
+  CC BY-NC-SA 4.0 license text, preceded by a header naming the work
+  and its copyright holder, Calvin Lee Johns Sr.
+- `README.md` — the closing "License" section was replaced with a
+  "License & attribution" section stating the new terms: anyone using
+  or sharing the work must credit Calvin Lee Johns Sr., link to the
+  license, and indicate if changes were made; commercial use is not
+  permitted; derivatives must be shared under the same license.
+- `docs/index.html` — a matching visible "License & attribution"
+  section was added to the Pages site in the same words, and the
+  footer license line was updated from MIT to CC BY-NC-SA 4.0.
+
+**Why:** Calvin decided that anyone who uses or shares the framework
+must credit him, that it must not be used commercially, and that
+derivatives must stay credited under the same license. The initial MIT
+license was chosen only because no license decision was on record at
+release time; now that the decision is made, the license matches it.
+Earlier history in this changelog that mentions MIT describes the
+release as it stood at the time and is left unchanged.
+
+---
+
 ## 2026-12-25 — Initial public release (v1.0)
 
 **What was done:** The Multi-AI Collaboration Framework was published
