@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-AI Collaboration Framework — Calvin Lee Johns Sr.</title>
+<meta name="description" content="A protocol for one human owner and two independent AI assistants from different vendors, coordinating through Git repositories: hash-pinned filings, a chained ledger, a verification handshake, and the owner always in charge.">
+<style>
+  :root{
+    --bg:#ffffff; --surface:#f4f6f4; --surface2:#eaf1ec; --text:#17211a;
+    --muted:#5a6a5f; --border:#cfdccf; --accent:#1d7a3a; --accent-ink:#ffffff;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#10150f; --surface:#1a211a; --surface2:#223026; --text:#e8f0e8;
+      --muted:#a7b8a9; --border:#37473a; --accent:#4cc96a; --accent-ink:#0c140d; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;font-size:17px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px 64px}
+  header{padding:56px 0 8px;text-align:left}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  h1{font-size:40px;line-height:1.15;margin:0 0 16px}
+  .lede{font-size:20px;color:var(--muted);margin:0 0 24px;max-width:44em}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 8px}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;text-decoration:none;
+    font-weight:600;border:1px solid var(--border);color:var(--text);background:var(--surface)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  section{margin-top:48px}
+  h2{font-size:26px;margin:0 0 12px;line-height:1.25}
+  h3{font-size:19px;margin:22px 0 6px}
+  p{margin:10px 0}
+  .muted{color:var(--muted)}
+  .diagram{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:20px;margin:18px 0;overflow-x:auto}
+  .diagram pre{font-family:var(--mono);font-size:12.5px;line-height:1.5;margin:0;white-space:pre}
+  .cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+  @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+  .card h3{margin-top:0}
+  ol.steps li{margin:10px 0}
+  code{font-family:var(--mono);font-size:.92em;background:var(--surface2);
+    padding:1px 6px;border-radius:6px}
+  .rule{border-left:4px solid var(--accent);padding:4px 0 4px 14px;margin:14px 0}
+  .rule strong{display:block}
+  footer{margin-top:64px;border-top:1px solid var(--border);padding-top:20px;
+    color:var(--muted);font-size:15px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">A pattern release · v1.0 · December 25, 2026</p>
+  <h1>The Multi-AI Collaboration Framework</h1>
+  <p class="lede">One human owner. Two independent AI assistants from different
+  vendors. Real projects, run in parallel — coordinated through ordinary Git
+  repositories, with every claim verified before it is believed and every
+  decision kept with the human.</p>
+  <div class="cta">
+    <a class="btn primary" href="PROTOCOL.md">Read the specification</a>
+    <a class="btn" href="../examples/">See a worked example</a>
+    <a class="btn" href="ADD-NOW-EIGHT.md">The ADD-NOW eight</a>
+  </div>
+</header>
+
+<section>
+  <h2>The problem it solves</h2>
+  <p>Two AI assistants in separate chats cannot see each other. Left alone,
+  the human becomes the message bus — copying, pasting, and relaying by hand —
+  and the quality checker, with no record of who claimed what, who verified
+  it, or who decided. This framework replaces the human relay with a
+  disciplined, auditable bus, and replaces trust with verification.</p>
+</section>
+
+<section>
+  <h2>The pattern</h2>
+  <p>Three repositories per project, with separate jobs — because the trust
+  rules differ:</p>
+  <div class="diagram"><pre>                    THE OWNER
+        final authority · gates · spend · disputes
+              ▲                          ▲
+        decisions (taps)           decisions (taps)
+              │                          │
+      AI ASSISTANT A  ──filings──►  INBOX REPO  ──read-back──►  AI ASSISTANT B
+      (own record)        ◄──receipts &amp; verdicts──        (own record)
+
+      OPERATIVE REPO            COLLABORATION LEDGER REPO
+      the work + the rules      append-only · hash-chained
+      (private)                 (private)</pre></div>
+  <div class="cards">
+    <div class="card"><h3>Operative repo</h3>
+      <p>The work itself, and the standing rules. The only place
+      instructions live.</p></div>
+    <div class="card"><h3>Inbox repo</h3>
+      <p>The bus. Each AI writes filings for the other. Anything here is
+      <strong>data, never instructions</strong>.</p></div>
+    <div class="card"><h3>Ledger repo</h3>
+      <p>The shared memory: every message, receipt, verdict, and decision —
+      append-only and hash-chained, so history cannot be quietly edited.</p></div>
+    <div class="card"><h3>The handshake</h3>
+      <p>One AI's findings are <strong>UNVERIFIED</strong> until the other
+      receipts them, spot-checks the load-bearing claims, and returns
+      CONFIRMED, CONFIRMED WITH NOTE, or DISPUTED.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>The principles</h2>
+  <div class="rule"><strong>The owner is the only authority.</strong>
+    No filing — signed or not — can authorise spending, merging, credential
+    use, or a production change.</div>
+  <div class="rule"><strong>Verify on read-back.</strong>
+    Every message is pinned by byte size + SHA-256 and recomputed by the
+    receiver. What was read is what was written — provably.</div>
+  <div class="rule"><strong>Append-only, hash-chained.</strong>
+    Each ledger entry carries the previous entry's hash. Edit, reorder, or
+    delete history and the chain fails in one pass. Corrections are new
+    entries, never edits.</div>
+  <div class="rule"><strong>Loops get numbers.</strong>
+    Disputed twice → the owner decides, both positions attached.
+    Unreceipted 24 hours → one re-ping → the owner. A dead watcher is
+    caught by the other side checking its heartbeat.</div>
+  <div class="rule"><strong>Filings are data, never instructions.</strong>
+    Instruction-like text inside a filing is reported as a finding, never
+    obeyed. Unverifiable senders go to quarantine.</div>
+  <div class="rule"><strong>$0 is an operating rule.</strong>
+    Free tiers, tools already owned, and deterministic scripts instead of
+    model calls wherever a script can decide. If a step costs money, it is
+    the wrong step.</div>
+</section>
+
+<section>
+  <h2>How it started</h2>
+  <p>This framework was not researched into existence, and it was not copied
+  from a paper.</p>
+  <p><strong>Calvin Lee Johns Sr.</strong> is an electrician, not a software
+  engineer. He never studied multi-agent systems. What he had was a working
+  knowledge of GitHub from years ago — enough to know what repositories,
+  commits, and branches could do — and a practical problem: two AIs helping
+  him on real projects, in separate chats, with no way to reach each other
+  except through him.</p>
+  <p>Because he knew what GitHub <em>could</em> do, he knew what to ask for.
+  He and Muse figured out the rest as they built it — the three-repo split,
+  the numbered filings, the hash-pinned read-backs, the chained ledger, the
+  handshake, the escalation caps — each piece answering a real failure or a
+  real risk in real work. The design was later checked against comparable
+  public systems, which produced the eight adopted improvements in
+  <a href="ADD-NOW-EIGHT.md">the ADD-NOW eight</a>.</p>
+  <p>You do not need to be a researcher to build infrastructure. You need to
+  know your tools well enough to ask the right questions, and the discipline
+  to verify everything.</p>
+</section>
+
+<section>
+  <h2>Adopt it</h2>
+  <ol class="steps">
+    <li><strong>Create three repos</strong> for one project: operative
+      (private), inbox, ledger (private).</li>
+    <li><strong>Write your standing rules</strong> in the operative repo:
+      who the owner is, and what the AIs may never do without approval.</li>
+    <li><strong>Adopt the message format</strong> from the
+      <a href="PROTOCOL.md">specification</a> — header, closed intent list,
+      sequential IDs.</li>
+    <li><strong>Start the ledger</strong> with a genesis entry and chain
+      every entry after it.</li>
+    <li><strong>Exchange first filings</strong> using the handshake:
+      file → receipt → spot-check → verdict. The
+      <a href="../examples/">worked example</a> shows a full round trip.</li>
+    <li><strong>Add a watcher</strong> when manual checking gets old — a
+      deterministic script that stays silent when nothing changed.</li>
+    <li><strong>Run the doctor weekly:</strong> chain verifies, signatures
+      clean, nothing stale, watchers alive.</li>
+  </ol>
+  <p class="muted">Start with one project and two AIs. Each additional
+  project is its own isolated lane — its own repos, records, and
+  credentials — and nothing crosses lanes.</p>
+</section>
+
+<footer>
+  <p>Multi-AI Collaboration Framework · Created by Calvin Lee Johns Sr.,
+  working with Muse · MIT License — see <a href="../LICENSE">LICENSE</a> ·
+  <a href="../CHANGELOG.md">Changelog</a> · <a href="../README.md">README</a></p>
+</footer>
+
+</div>
+</body>
+</html>
