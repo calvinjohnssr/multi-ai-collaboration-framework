@@ -1,0 +1,51 @@
+name: pilot-wake
+
+# The Phase 3 push trigger (see docs/DELTA-DIGEST.md). Runs ONLY on
+# the owner's self-hosted runner — note the runs-on labels, which no
+# GitHub-hosted runner carries — and only on pushes to the pilot
+# lane. The job does exactly one thing: run the delta check against
+# a persistent checkpoint on the runner's machine and append the
+# result to the wake log there. It is a wake and a change signal,
+# never a verification: whatever the delta names still goes through
+# the lane's normal processing and recomputation.
+#
+# Safety posture: push events only, no pull_request trigger of any
+# kind, and the only code executed is this repository's own delta
+# tool. A fork cannot trigger a push event on this repository.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "examples/pilot/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pilot-wake
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    runs-on: [self-hosted, muse-framework]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the delta check and log the wake
+        run: |
+          WAKE=/home/hatch/wake
+          mkdir -p "$WAKE"
+          if [ ! -d "$WAKE/framework-clone/.git" ]; then
+            git clone --quiet https://github.com/calvinjohnssr/multi-ai-collaboration-framework.git "$WAKE/framework-clone"
+          fi
+          {
+            echo "=== wake ${GITHUB_SHA::7} $(date -u +%FT%TZ) ==="
+            python3 "$GITHUB_WORKSPACE/tools/delta_check.py" \
+              --source https://github.com/calvinjohnssr/multi-ai-collaboration-framework.git \
+              --repo "$WAKE/framework-clone" \
+              --lane examples/pilot \
+              --checkpoint "$WAKE/pilot-checkpoint.json"
+          } >> "$WAKE/pilot-wake-log.txt" 2>&1
+          cat "$WAKE/pilot-wake-log.txt" | tail -20
