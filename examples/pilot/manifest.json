@@ -25,6 +25,18 @@
       "verified_by": null,
       "verified_sha": null,
       "entry_hash": "ac219a6e92773ef5459b7a87b0c4e162705b992cf461dbb316d109ceefef5f7f"
+    },
+    {
+      "id": "MSG-2027-0003",
+      "path": "inbox/MSG-2027-0003.md",
+      "sha256": "15c1e499f97f4bf582d8c786e9cb6d531d123adec1e28965571d43c7e5d13b8f",
+      "bytes": 1724,
+      "state": "FILED",
+      "note": "Pilot filing three \u2014 the live-push test filing; digest regeneration left to the Action (EXAMPLE)",
+      "prev_hash": "ac219a6e92773ef5459b7a87b0c4e162705b992cf461dbb316d109ceefef5f7f",
+      "verified_by": null,
+      "verified_sha": null,
+      "entry_hash": "c197248e6d4ab9dda9eaccd2c7ad603c162af6d844c414283922f4d4ac91c1a5"
     }
   ]
 }
