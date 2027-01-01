@@ -3,29 +3,30 @@
     "MSG-2027-0001"
   ],
   "chain_ok": true,
-  "entries": 3,
+  "entries": 4,
   "files_ok": true,
   "head": {
-    "entry_hash": "c197248e6d4ab9dda9eaccd2c7ad603c162af6d844c414283922f4d4ac91c1a5",
-    "id": "MSG-2027-0003"
+    "entry_hash": "5526164992f71fe9a7b324c72fdea70a6b2d2c7fab2f0a697d2907763efac624",
+    "id": "MSG-2027-0004"
   },
   "lane": "pilot",
   "last_entry": {
-    "bytes": 1724,
-    "id": "MSG-2027-0003",
-    "note": "Pilot filing three \u2014 the live-push test filing; digest regeneration left to the Action (EXAMPLE)",
-    "path": "inbox/MSG-2027-0003.md",
-    "sha256": "15c1e499f97f4bf582d8c786e9cb6d531d123adec1e28965571d43c7e5d13b8f",
+    "bytes": 1573,
+    "id": "MSG-2027-0004",
+    "note": "Pilot filing four \u2014 the wake test filing; times the push-to-delta-check wake on the self-hosted runner (EXAMPLE)",
+    "path": "inbox/MSG-2027-0004.md",
+    "sha256": "4de655fdf2da85c493a73d0f6490b55d1aa841c00a3ff4fe4798da7d9369eb0c",
     "state": "FILED"
   },
   "manifest": "manifest.json",
-  "manifest_sha256": "c78b8ac03ef27426699fa56390668dd94253593d599352bcd895f387eec71479",
+  "manifest_sha256": "0e5c6fe8ffd0a3fe7de9827f25870c895e2a945cbd1da8424a0ad6a205133308",
   "schema": "MACF-DIGEST/1",
   "states": {
-    "FILED": 3
+    "FILED": 4
   },
   "unacked": [
     "MSG-2027-0002",
-    "MSG-2027-0003"
+    "MSG-2027-0003",
+    "MSG-2027-0004"
   ]
 }

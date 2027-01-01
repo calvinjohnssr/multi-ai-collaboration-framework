@@ -5,16 +5,17 @@ This digest is a view. The manifest is the record. If they
 disagree, the manifest wins and the lane is PENDING until a
 full pass reconciles them.
 
-- Entries: 3
+- Entries: 4
 - Chain verifies: yes
 - Filed bytes verify: yes
-- Manifest SHA-256: `c78b8ac03ef27426699fa56390668dd94253593d599352bcd895f387eec71479`
-- Head: MSG-2027-0003 — Pilot filing three — the live-push test filing; digest regeneration left to the Action (EXAMPLE)
-- Last entry: MSG-2027-0003 · inbox/MSG-2027-0003.md · 1724 bytes · state FILED
+- Manifest SHA-256: `0e5c6fe8ffd0a3fe7de9827f25870c895e2a945cbd1da8424a0ad6a205133308`
+- Head: MSG-2027-0004 — Pilot filing four — the wake test filing; times the push-to-delta-check wake on the self-hosted runner (EXAMPLE)
+- Last entry: MSG-2027-0004 · inbox/MSG-2027-0004.md · 1573 bytes · state FILED
 
 ## Unacknowledged
 - MSG-2027-0002
 - MSG-2027-0003
+- MSG-2027-0004
 
 ## Acknowledged
 - MSG-2027-0001
