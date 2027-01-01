@@ -3,28 +3,29 @@
     "MSG-2027-0001"
   ],
   "chain_ok": true,
-  "entries": 2,
+  "entries": 3,
   "files_ok": true,
   "head": {
-    "entry_hash": "ac219a6e92773ef5459b7a87b0c4e162705b992cf461dbb316d109ceefef5f7f",
-    "id": "MSG-2027-0002"
+    "entry_hash": "c197248e6d4ab9dda9eaccd2c7ad603c162af6d844c414283922f4d4ac91c1a5",
+    "id": "MSG-2027-0003"
   },
   "lane": "pilot",
   "last_entry": {
-    "bytes": 1546,
-    "id": "MSG-2027-0002",
-    "note": "Pilot filing two \u2014 second test filing; stays unacknowledged in the pilot end state (EXAMPLE)",
-    "path": "inbox/MSG-2027-0002.md",
-    "sha256": "6454f095dd7b407dd2cb53bb69d6ad8785990f27cbf406ed55f0aec9df8c2a08",
+    "bytes": 1724,
+    "id": "MSG-2027-0003",
+    "note": "Pilot filing three \u2014 the live-push test filing; digest regeneration left to the Action (EXAMPLE)",
+    "path": "inbox/MSG-2027-0003.md",
+    "sha256": "15c1e499f97f4bf582d8c786e9cb6d531d123adec1e28965571d43c7e5d13b8f",
     "state": "FILED"
   },
   "manifest": "manifest.json",
-  "manifest_sha256": "b6af997199fab9209ad91f445fcd9409f297e60bf767cd1adfbe141a49660d48",
+  "manifest_sha256": "c78b8ac03ef27426699fa56390668dd94253593d599352bcd895f387eec71479",
   "schema": "MACF-DIGEST/1",
   "states": {
-    "FILED": 2
+    "FILED": 3
   },
   "unacked": [
-    "MSG-2027-0002"
+    "MSG-2027-0002",
+    "MSG-2027-0003"
   ]
 }
