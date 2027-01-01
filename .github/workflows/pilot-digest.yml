@@ -1,0 +1,44 @@
+name: pilot-digest
+
+# Regenerate the pilot lane's digest on every push that touches it.
+# The commit this job makes uses the workflow's own GITHUB_TOKEN;
+# pushes made with GITHUB_TOKEN do not start new workflow runs, so
+# the digest commit cannot retrigger this job. The generator is also
+# deterministic — if the digest is already current, this job finds
+# nothing to commit and ends. Both properties together mean: no loop.
+#
+# This is push-time bookkeeping, not verification. The digest is a
+# view; the manifest stays the record (see docs/DELTA-DIGEST.md).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "examples/pilot/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pilot-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate pilot digest
+        run: python3 tools/generate_digest.py examples/pilot
+      - name: Commit digest if it changed
+        run: |
+          if git diff --quiet -- examples/pilot/digest.json examples/pilot/LATEST.md; then
+            echo "Digest already current — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add examples/pilot/digest.json examples/pilot/LATEST.md
+          git commit -m "digest: regenerate pilot digest for ${GITHUB_SHA::7}"
+          git push

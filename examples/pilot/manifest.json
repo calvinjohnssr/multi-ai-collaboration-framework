@@ -1,0 +1,30 @@
+{
+  "lane": "pilot",
+  "protocol": "OCLP/1.0",
+  "entries": [
+    {
+      "id": "MSG-2027-0001",
+      "path": "inbox/MSG-2027-0001.md",
+      "sha256": "69b6bb4786753b929a87b12f40347fa7b315c09597b248101fb8befaea0154a0",
+      "bytes": 1572,
+      "state": "FILED",
+      "note": "Pilot filing one \u2014 test filing for the delta-and-digest pilot (EXAMPLE)",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "verified_by": null,
+      "verified_sha": null,
+      "entry_hash": "153ef3577567bacdd3b27db30d11b4a2488c03b0a94a42ac61f3631f2e9b5edd"
+    },
+    {
+      "id": "MSG-2027-0002",
+      "path": "inbox/MSG-2027-0002.md",
+      "sha256": "6454f095dd7b407dd2cb53bb69d6ad8785990f27cbf406ed55f0aec9df8c2a08",
+      "bytes": 1546,
+      "state": "FILED",
+      "note": "Pilot filing two \u2014 second test filing; stays unacknowledged in the pilot end state (EXAMPLE)",
+      "prev_hash": "153ef3577567bacdd3b27db30d11b4a2488c03b0a94a42ac61f3631f2e9b5edd",
+      "verified_by": null,
+      "verified_sha": null,
+      "entry_hash": "ac219a6e92773ef5459b7a87b0c4e162705b992cf461dbb316d109ceefef5f7f"
+    }
+  ]
+}

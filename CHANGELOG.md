@@ -7,6 +7,51 @@ is never rewritten to improve this record; corrections are new entries.
 
 ---
 
+## 2027-01-01 — Delta-and-digest pilot: delta reads, a generated digest, and a push trigger
+
+**What was done:** A January 2027 review of GitHub's documented
+mechanisms (webhooks, Actions, the Compare API, conditional
+requests, git's own delta machinery) was turned into a working
+pilot inside this repository: a reference implementation for
+learning "what changed since I last looked" at near-zero read cost,
+and for starting a fresh session from a small generated digest
+instead of the lane's full record. Built on the owner's go-ahead as
+a pilot; adoption by the live lanes is a separate per-lane decision.
+
+**What changed:**
+
+- `docs/DELTA-DIGEST.md` — the pattern document: the three
+  mechanisms (last-seen-SHA delta reads, a push-regenerated digest,
+  a self-hosted-runner push trigger), the rules that keep them
+  honest (the digest is a view and the manifest stays the record; a
+  delta is a change signal, not a verification; the scheduled poll
+  stays as the reconcile), a precise update to the OCLP addendum's
+  wake-honesty paragraph, the chat-side instruction line, and the
+  runner safety posture. Live proof is marked PENDING in the
+  document until the first push and Action run have happened.
+- `tools/generate_digest.py` — a deterministic, standard-library
+  digest generator: verifies the manifest's hash chain and the
+  filed bytes, pins the manifest's own SHA-256, and writes
+  `digest.json` + `LATEST.md` for a lane.
+- `tools/delta_check.py` — the checkpointed delta check: one
+  `git ls-remote` fast path (NO_CHANGE reads nothing else), then
+  fetch + `git log` naming exactly the delta's files and filings.
+- `examples/pilot/` — a two-filing demo lane (manifest, inbox,
+  generated digest) exercising the whole round trip.
+- `.github/workflows/pilot-digest.yml` — regenerates the pilot
+  digest on pushes that touch the pilot lane and commits it with
+  the workflow's own token, which cannot retrigger the workflow;
+  the deterministic generator makes the commit a no-op when the
+  digest is already current.
+
+**Why:** OCLP cut bookkeeping commits; this cuts the cost of
+looking. Round cost stops scaling with a lane's history and scales
+with the delta, and the chat-side AI's next session starts from a
+few hundred tokens of digest instead of a full sweep. Verification
+is unchanged: nothing is confirmed by a digest or a delta.
+
+---
+
 ## 2026-12-25 — License changed: MIT → CC BY-NC-SA 4.0
 
 **What was done:** The repository's license was changed from MIT to the

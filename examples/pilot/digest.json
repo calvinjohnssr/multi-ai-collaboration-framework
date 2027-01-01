@@ -1,0 +1,29 @@
+{
+  "acked": [],
+  "chain_ok": true,
+  "entries": 2,
+  "files_ok": true,
+  "head": {
+    "entry_hash": "ac219a6e92773ef5459b7a87b0c4e162705b992cf461dbb316d109ceefef5f7f",
+    "id": "MSG-2027-0002"
+  },
+  "lane": "pilot",
+  "last_entry": {
+    "bytes": 1546,
+    "id": "MSG-2027-0002",
+    "note": "Pilot filing two \u2014 second test filing; stays unacknowledged in the pilot end state (EXAMPLE)",
+    "path": "inbox/MSG-2027-0002.md",
+    "sha256": "6454f095dd7b407dd2cb53bb69d6ad8785990f27cbf406ed55f0aec9df8c2a08",
+    "state": "FILED"
+  },
+  "manifest": "manifest.json",
+  "manifest_sha256": "a26134f60da77437ae76ed78ada648ceccdcbff2343c9c9f53ff6dc165bad345",
+  "schema": "MACF-DIGEST/1",
+  "states": {
+    "FILED": 2
+  },
+  "unacked": [
+    "MSG-2027-0001",
+    "MSG-2027-0002"
+  ]
+}
