@@ -159,8 +159,46 @@ entry from the local working tree's digest instead of the fetched
 tree — fixed in the commit that carries this entry, and recorded
 here rather than smoothed over.
 
+## Phase 3 live proof — the push trigger (Jan 1, 2027)
+
+The self-hosted runner is installed and the wake is measured, not
+projected:
+
+- Runner `muse-vm-framework`, v2.339.1, on the always-on machine,
+  registered to this repository only, labels `self-hosted, Linux,
+  X64, muse-framework`, running as a systemd service. The wake
+  workflow (`.github/workflows/pilot-wake.yml`) runs only on that
+  runner and only on pushes touching the pilot lane.
+- Registration took one bounded exception: minting a registration
+  token needs the Administration permission, which the lane token
+  deliberately lacks (the API refused it, 403, before the grant).
+  The owner granted Administration temporarily, the token was
+  minted and consumed within the minute, and the owner's closing
+  step is removing Administration again — the runner runs on its
+  own credentials and never needs the lane token.
+- Two environment facts, recorded plainly: the runner's config
+  wrapper refuses this machine's root-only user setup (the sandbox
+  blocks changing file ownership), so registration was done through
+  the runner listener directly and the service runs as root on a
+  single-purpose VM; and the service definition lives in the VM's
+  system directory, so a VM replacement may need it re-enabled —
+  the registration itself, and the wake checkpoint, persist in the
+  home directory. The reconcile poll remains the guarantee either
+  way, exactly as designed.
+- **Measured wake (Jan 1, 2027):** the wake-test push (ca17cf3,
+  filing MSG-2027-0004) completed at 16:23:28Z. The pilot-wake run
+  was created at 16:23:29Z — one second later — and its delta
+  check had run on the always-on machine by 16:24:05Z, **37
+  seconds push to processed**, naming exactly the new filing, the
+  manifest and the digest files, and advancing the checkpoint to
+  the digest bot's own commit (which had landed during the job).
+  Run: [53165426780](https://github.com/calvinjohnssr/multi-ai-collaboration-framework/actions/runs/53165426780).
+  Against the hourly poll it replaces as the fast path — up to an
+  hour's wait, now seconds — with the poll kept as the reconcile.
+
 ## Status
 
 Pilot built Jan 1, 2027 on the owner's go-ahead, as the reference
-implementation for the framework repo. Adoption by the live lanes is
-a separate, per-lane owner decision, in the order the owner sets.
+implementation for the framework repo. All three mechanisms are
+live-proven above. Adoption by the live lanes is a separate,
+per-lane owner decision, in the order the owner sets.

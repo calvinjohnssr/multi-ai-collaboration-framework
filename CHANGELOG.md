@@ -7,6 +7,44 @@ is never rewritten to improve this record; corrections are new entries.
 
 ---
 
+## 2027-01-01 — Phase 3 live: self-hosted runner and the measured push wake
+
+**What was done:** The pilot's third mechanism was installed and
+measured. A self-hosted Actions runner (`muse-vm-framework`,
+v2.339.1) was registered to this repository on the owner's
+always-on machine and runs as a systemd service, and a push-only
+workflow (`.github/workflows/pilot-wake.yml`, commits ac7aae9 and
+ca17cf3) runs the delta check on that machine whenever the pilot
+lane is pushed. Registration used one bounded exception: the
+registration-token endpoint needs the Administration permission,
+which the lane token deliberately lacks (refused, 403, before the
+grant); the owner granted it temporarily, the token was minted
+and consumed within the minute, and removal of the grant is the
+owner's closing step — the runner runs on its own credentials.
+
+**What changed:**
+
+- `.github/workflows/pilot-wake.yml` — the wake workflow: push
+  events on the pilot lane only, pinned to the self-hosted runner
+  by label, running only `tools/delta_check.py` against a
+  persistent checkpoint and wake log on the runner's machine.
+- `docs/DELTA-DIGEST.md` — the Phase 3 live proof entry: runner
+  facts, the registration exception, two environment facts
+  recorded plainly (listener-direct registration because the
+  config wrapper refuses this sandbox's root-only setup; the
+  systemd unit may need re-enabling after a VM replacement, with
+  the reconcile poll remaining the guarantee), and the measured
+  wake.
+
+**Measured result:** the wake-test push completed at 16:23:28Z;
+the pilot-wake run was created one second later, and its delta
+check had run on the always-on machine by 16:24:05Z — **37 seconds
+from push to processed**, naming exactly the new filing
+(MSG-2027-0004), the manifest and the digest files. The hourly
+poll remains in place as the reconcile.
+
+---
+
 ## 2027-01-01 — Delta-and-digest pilot: delta reads, a generated digest, and a push trigger
 
 **What was done:** A January 2027 review of GitHub's documented
