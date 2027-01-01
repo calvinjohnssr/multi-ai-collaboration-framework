@@ -138,10 +138,26 @@ MSG-2027-0001, per OCLP), regeneration left MSG-2027-0002 alone on
 the unacknowledged list, and the delta check named the manifest and
 digest changes only.
 
-Live proof — push, the Action's own digest regeneration, and a
-fresh test filing receipted end-to-end — is recorded here when it
-has run, and not before: **[PENDING — to be appended as a dated
-entry, with run links and SHAs, after the first push.]**
+Live proof (Jan 1, 2027, after first push): the three pilot
+commits were pushed via the Git Data API with their SHAs preserved
+exactly (a77604a, da9cc7f, then the live-test filing 389c877). The
+pilot-digest workflow ran on every push and succeeded every time:
+runs 53156480808 and 53156509946 found the digest already current
+and committed nothing, and run
+[53156559876](https://github.com/calvinjohnssr/multi-ai-collaboration-framework/actions/runs/53156559876)
+— the decisive one, on the deliberately stale 389c877 — ended with
+the workflow's own commit **9702077**, authored by
+github-actions[bot], regenerating the digest. A delta check from a
+checkpoint at da9cc7f then named exactly two commits and four
+files (the new filing, the manifest, and the two digest files) and
+exactly one filing, MSG-2027-0003. The bot-generated digest
+verifies against the live manifest: 3 entries, MSG-2027-0001
+acknowledged, MSG-2027-0002 and MSG-2027-0003 unacknowledged,
+chain and filed bytes OK, manifest pin matching. The same run
+caught a small flaw in `tools/delta_check.py` — it read the head
+entry from the local working tree's digest instead of the fetched
+tree — fixed in the commit that carries this entry, and recorded
+here rather than smoothed over.
 
 ## Status
 

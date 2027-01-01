@@ -78,14 +78,14 @@ def main() -> int:
                if Path(f).name.startswith("MSG-") and f.endswith(".md")]
 
     head_id = None
-    digest_file = Path(repo) / args.lane / "digest.json"
-    if digest_file.is_file():
-        try:
-            d = json.loads(digest_file.read_text(encoding="utf-8"))
-            if d.get("head"):
-                head_id = d["head"]["id"]
-        except Exception:
-            head_id = None
+    try:
+        shown = run(["git", "show", f"FETCH_HEAD:{args.lane}/digest.json"],
+                    cwd=repo)
+        d = json.loads(shown)
+        if d.get("head"):
+            head_id = d["head"]["id"]
+    except Exception:
+        head_id = None
 
     checkpoint = {"last_seen_sha": new_head, "head_entry": head_id,
                   "lane": args.lane}
