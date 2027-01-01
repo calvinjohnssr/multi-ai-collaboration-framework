@@ -10,8 +10,8 @@
       "state": "FILED",
       "note": "Pilot filing one \u2014 test filing for the delta-and-digest pilot (EXAMPLE)",
       "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-      "verified_by": null,
-      "verified_sha": null,
+      "verified_by": "agent-a",
+      "verified_sha": "69b6bb4786753b929a87b12f40347fa7b315c09597b248101fb8befaea0154a0",
       "entry_hash": "153ef3577567bacdd3b27db30d11b4a2488c03b0a94a42ac61f3631f2e9b5edd"
     },
     {

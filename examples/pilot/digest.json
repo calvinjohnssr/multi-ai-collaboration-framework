@@ -1,5 +1,7 @@
 {
-  "acked": [],
+  "acked": [
+    "MSG-2027-0001"
+  ],
   "chain_ok": true,
   "entries": 2,
   "files_ok": true,
@@ -17,13 +19,12 @@
     "state": "FILED"
   },
   "manifest": "manifest.json",
-  "manifest_sha256": "a26134f60da77437ae76ed78ada648ceccdcbff2343c9c9f53ff6dc165bad345",
+  "manifest_sha256": "b6af997199fab9209ad91f445fcd9409f297e60bf767cd1adfbe141a49660d48",
   "schema": "MACF-DIGEST/1",
   "states": {
     "FILED": 2
   },
   "unacked": [
-    "MSG-2027-0001",
     "MSG-2027-0002"
   ]
 }

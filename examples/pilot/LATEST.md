@@ -8,13 +8,12 @@ full pass reconciles them.
 - Entries: 2
 - Chain verifies: yes
 - Filed bytes verify: yes
-- Manifest SHA-256: `a26134f60da77437ae76ed78ada648ceccdcbff2343c9c9f53ff6dc165bad345`
+- Manifest SHA-256: `b6af997199fab9209ad91f445fcd9409f297e60bf767cd1adfbe141a49660d48`
 - Head: MSG-2027-0002 — Pilot filing two — second test filing; stays unacknowledged in the pilot end state (EXAMPLE)
 - Last entry: MSG-2027-0002 · inbox/MSG-2027-0002.md · 1546 bytes · state FILED
 
 ## Unacknowledged
-- MSG-2027-0001
 - MSG-2027-0002
 
 ## Acknowledged
-- (none yet)
+- MSG-2027-0001
